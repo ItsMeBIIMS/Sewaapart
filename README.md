@@ -1,58 +1,41 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏢 Sewaapart — Sistem Manajemen & Pemesanan Sewa Apartemen
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Sewaapart** adalah aplikasi web berbasis **Laravel 13** untuk pengelolaan katalog unit apartemen dan pemrosesan pengajuan sewa secara digital. Aplikasi ini menyediakan katalog publik bagi calon penyewa untuk melihat detail unit dan mengajukan sewa, serta panel administrasi multi-role bagi pengelola properti.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🌐 Halaman Publik (Calon Penyewa)
+- **Katalog Unit Apartemen:** Menampilkan daftar unit lengkap dengan foto utama, harga sewa bulanan, luas ruangan ($m^2$), lantai, serta badge status ketersediaan (`Tersedia`, `Disewa`, `Observasi`, `Pemeliharaan`).
+- **Filter Pencarian:** Penyaringan daftar unit berdasarkan tipe apartemen (`Studio`, `1BR`, `2BR`, `3BR`) dan status unit.
+- **Detail Unit & Galeri Foto:** Halaman informasi lengkap unit beserta galeri multi-foto, daftar fasilitas, dan alamat properti.
+- **Formulir Pengajuan Sewa (Booking):** Calon penyewa dapat langsung mengajukan permintaan sewa dengan memilih durasi sewa (`1 Bulan`, `3 Bulan`, `6 Bulan`, `1 Tahun`) tanpa harus membuat akun terlebih dahulu.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🛠️ Panel Admin & Manajemen Operasional
+- **Dashboard Analitik & Tren Sewa:**
+  - Ringkasan statistik unit (Total Unit, Tersedia, Disewa, Observasi) dan jumlah pemesanan berstatus *Pending*.
+  - Grafik tren pemesanan bulanan (6 bulan terakhir) yang membandingkan total pengajuan masuk vs. pengajuan disetujui, lengkap dengan persentase perbandingan bulan ini terhadap bulan sebelumnya.
+  - Daftar 5 aktivitas pemesanan terbaru.
+- **Manajemen Unit Apartemen (CRUD):** Tambah, ubah, dan hapus data unit, unggah banyak foto sekaligus (*multiple image upload*) dengan penentuan foto utama otomatis, hapus foto satuan, serta pembaruan status unit secara cepat.
+- **Manajemen Pemesanan & Ekspor CSV:**
+  - Tinjau detail pengajuan sewa dan ubah status (`Pending`, `Disetujui`, `Ditolak`).
+  - **Ekspor Data ke CSV:** Unduh seluruh rekapan data pemesanan dalam format `.csv` (dilengkapi UTF-8 BOM agar rapi saat dibuka di Microsoft Excel maupun Google Sheets).
+- **Manajemen Pengguna Multi-Role (RBAC):**
+  - **Kepala Admin (`kepala`):** Akses penuh ke seluruh fitur, pengaturan kontak, serta pengelolaan akun `Kepala Admin`, `Admin`, dan `Staff`.
+  - **Admin (`admin`):** Mengelola operasional unit, pemesanan, pengaturan kontak, serta menambah/mengelola akun dengan peran `Staff`.
+  - **Staff / Operator (`staff`):** Fokus pada operasional harian manajemen unit apartemen dan pemesanan.
+- **Pengaturan Kontak & Footer Dinamis:** Pengelolaan informasi email, nomor telepon, WhatsApp, alamat, dan deskripsi perusahaan yang tampil di halaman publik dari panel admin.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🧰 Tech Stack & Framework
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend:** PHP 8.3+, Laravel Framework `^13.17`
+- **Autentikasi:** Laravel Breeze `^2.4`
+- **Frontend & Styling:** Blade Templates, Tailwind CSS `^3.1`, Alpine.js `^3.4`, Chart.js (Grafik Dashboard)
+- **Build Tool:** Vite `^8.0`
+- **Database:** MySQL / MariaDB (kompatibel dengan SQLite)
+- **Testing:** PHPUnit `^12.5`
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
