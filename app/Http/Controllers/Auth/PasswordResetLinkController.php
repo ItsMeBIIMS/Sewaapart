@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -22,6 +23,8 @@ class PasswordResetLinkController extends Controller
     /**
      * Handle an incoming password reset link request.
      *
+     * (3) Hanya admin terdaftar yang bisa meminta reset password.
+     *
      * @throws ValidationException
      */
     public function store(Request $request): RedirectResponse
@@ -30,9 +33,15 @@ class PasswordResetLinkController extends Controller
             'email' => ['required', 'email'],
         ]);
 
-        // We will send the password reset link to this user. Once we have attempted
-        // to send the link, we will examine the response then see the message we
-        // need to show to the user. Finally, we'll send out a proper response.
+        // Periksa apakah email terdaftar sebagai admin
+        $user = User::where('email', $request->email)->where('is_admin', true)->first();
+
+        if (! $user) {
+            // Tampilkan pesan generik agar tidak bocor info akun mana yang ada
+            return back()->withInput($request->only('email'))
+                ->withErrors(['email' => __('Kami tidak dapat menemukan akun admin dengan alamat email tersebut.')]);
+        }
+
         $status = Password::sendResetLink(
             $request->only('email')
         );

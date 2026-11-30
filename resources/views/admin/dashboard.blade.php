@@ -297,3 +297,8 @@
         });
     </script>
 @endpush
+
+
+<! -- 1. Otomatisasi bagian pemesanan dengan status apartemen (jika penyewa di setujui maka status apartemen menjadi disewa, jika penyewa ditolak maka status apartemen menjadi tersedia) -->
+<! -- 2. jika apartemen di hapus maka pemesanan yang sudah lewat (sudah selesai) tidak ikut terhapus, tetapi jika apartemen di hapus maka pemesanan yang masih pending akan ikut terhapus. -->
+<! -- 3. tambahkan lupa password  (untuk admin) di halaman login admin, dan tambahkan fitur reset password dengan mengirimkan link reset password ke email admin yang  terdaftar dan jika email tidak terdaftar tidak dapat melakukan reset password. -->

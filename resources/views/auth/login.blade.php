@@ -37,12 +37,15 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2 text-xs" />
         </div>
 
-        <!-- Remember Me -->
+        <!-- Remember Me & Forgot Password -->
         <div class="flex items-center justify-between text-xs">
             <label for="remember_me" class="inline-flex items-center text-gray-600 cursor-pointer">
                 <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-blue-600 shadow-sm focus:ring-blue-500" name="remember">
                 <span class="ms-2">Ingat sesi saya</span>
             </label>
+            <a href="{{ route('password.request') }}" class="text-blue-600 hover:text-blue-700 hover:underline">
+                Lupa password?
+            </a>
         </div>
 
         <div>

@@ -96,7 +96,24 @@ class BookingController extends Controller
             'status' => ['required', 'in:pending,approved,rejected'],
         ]);
 
+        $oldStatus = $booking->status;
+        $newStatus = $validated['status'];
+
         $booking->update($validated);
+
+        // (1) Otomatis ubah status apartemen berdasarkan status pemesanan
+        if ($booking->apartment) {
+            if ($newStatus === 'approved' && $oldStatus !== 'approved') {
+                // Pemesanan disetujui → apartemen menjadi 'disewa'
+                $booking->apartment->update(['status' => 'rented']);
+            } elseif ($newStatus === 'rejected' && $oldStatus === 'approved') {
+                // Pemesanan ditolak (setelah sebelumnya disetujui) → apartemen kembali 'tersedia'
+                $booking->apartment->update(['status' => 'available']);
+            } elseif ($newStatus === 'pending' && $oldStatus === 'approved') {
+                // Dikembalikan ke pending dari approved → apartemen kembali 'tersedia'
+                $booking->apartment->update(['status' => 'available']);
+            }
+        }
 
         return back()->with('success', 'Status pemesanan berhasil diperbarui!');
     }

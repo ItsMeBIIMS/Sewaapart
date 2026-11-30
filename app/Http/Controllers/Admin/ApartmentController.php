@@ -167,10 +167,14 @@ class ApartmentController extends Controller
 
     public function destroy(Apartment $apartment): RedirectResponse
     {
+        // (2) Soft Delete: hapus pemesanan 'pending', pertahankan riwayat 'approved'/'rejected'
+        $apartment->bookings()->where('status', 'pending')->delete();
+
+        // Soft delete apartemen (data tetap ada di database, hanya disembunyikan)
         $apartment->delete();
 
         return redirect()->route('admin.apartments.index')
-            ->with('success', 'Apartemen berhasil dihapus!');
+            ->with('success', 'Apartemen berhasil dihapus! Riwayat pemesanan yang sudah selesai tetap tersimpan.');
     }
 
     public function updateStatus(Request $request, Apartment $apartment): RedirectResponse
